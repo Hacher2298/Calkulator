@@ -1,10 +1,13 @@
 print("Вы включили калькулятор!")
 print("Калькулятор в работе.")
 
-a = float(input("Введите 1 число: "))
-fun = input()
-g = float(input("Введите 2 число: "))
-
+try:
+    a = (input("Введите 1 число: "))
+    fun = input()
+    g = float(input("Введите 2 число: "))
+except ValueError:
+    print("Некорректный ввод")
+    exit()
 
 if fun == "+":
     result = a + g
@@ -23,7 +26,6 @@ else:
     exit()
 
 try:
-
     precision = int(input("Введите количество знаков после запятой: "))
     if precision < 0:
         print("Количество знаков не может быть отрицательным.")
